@@ -19,6 +19,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,101 +34,105 @@ import com.prog7313.emeraldwallet.ui.theme.Emerald
 
 @Composable
 fun DashboardMockup() {
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Background)
-            .padding(16.dp)
-    ) {
-
-        Row(verticalAlignment = Alignment.CenterVertically) {
-
-            Image(
-                painter = painterResource(id = R.drawable.emerald_wallet_logo),
-                contentDescription = "Logo",
-                modifier = Modifier.size(40.dp)
-            )
-
-            Spacer(modifier = Modifier.width(10.dp))
-
-            Text(
-                "Dashboard",
-                style = MaterialTheme.typography.headlineMedium
-            )
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Card(
-            colors = CardDefaults.cardColors(containerColor = Emerald),
-            modifier = Modifier.fillMaxWidth()
+    Scaffold(
+        topBar = { TopNavBar("Dashboard") }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Background)
+                .padding(innerPadding)
+                .padding(16.dp)
         ) {
 
-            Column(Modifier.padding(20.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
 
-                Text("Current Balance", color = Color.White)
+                Image(
+                    painter = painterResource(id = R.drawable.emerald_wallet_logo),
+                    contentDescription = "Logo",
+                    modifier = Modifier.size(40.dp)
+                )
+
+                Spacer(modifier = Modifier.width(10.dp))
 
                 Text(
-                    "R 4,250.75",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = Color.White
+                    "Overview",
+                    style = MaterialTheme.typography.headlineMedium
                 )
             }
-        }
 
-        Spacer(modifier = Modifier.height(15.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-        Card {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Emerald),
+                modifier = Modifier.fillMaxWidth()
+            ) {
 
-            Column(Modifier.padding(16.dp)) {
+                Column(Modifier.padding(20.dp)) {
 
-                Text("Monthly Budget")
+                    Text("Current Balance", color = Color.White)
 
-                Spacer(modifier = Modifier.height(8.dp))
-
-                LinearProgressIndicator(
-                    progress = { 0.75f },
-                    color = Emerald,
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                Text("R3000 of R4000 used")
-            }
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Text(
-            "Recent Transactions",
-            style = MaterialTheme.typography.titleMedium
-        )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        TransactionItem("Groceries", "-R45")
-        TransactionItem("Coffee Shop", "-R20")
-        TransactionItem("Fuel", "-R350")
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Row(
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-
-            Button(colors = ButtonDefaults.buttonColors(Emerald), onClick = {}) {
-                Text("Add Expense")
+                    Text(
+                        "R 4,250.75",
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = Color.White
+                    )
+                }
             }
 
-            OutlinedButton(onClick = {}) {
-                Text("Reports")
+            Spacer(modifier = Modifier.height(15.dp))
+
+            Card {
+
+                Column(Modifier.padding(16.dp)) {
+
+                    Text("Monthly Budget")
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    LinearProgressIndicator(
+                        progress = { 0.75f },
+                        color = Emerald,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Text("R3000 of R4000 used")
+                }
             }
 
-            OutlinedButton(onClick = {}) {
-                Text("Goals")
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Text(
+                "Recent Transactions",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            TransactionItem("Groceries", "-R45")
+            TransactionItem("Coffee Shop", "-R20")
+            TransactionItem("Fuel", "-R350")
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Row(
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+
+                Button(colors = ButtonDefaults.buttonColors(Emerald), onClick = {}) {
+                    Text("Add Expense")
+                }
+
+                OutlinedButton(onClick = {}) {
+                    Text("Reports")
+                }
+
+                OutlinedButton(onClick = {}) {
+                    Text("Goals")
+                }
             }
         }
     }

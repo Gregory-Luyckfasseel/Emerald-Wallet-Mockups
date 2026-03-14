@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,28 +34,33 @@ fun GoalsMockup() {
             onBack = { editingGoal = null }
         )
     } else {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Background)
-                .padding(16.dp)
-        ) {
+        Scaffold(
+            topBar = { TopNavBar("Savings Goals") }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Background)
+                    .padding(innerPadding)
+                    .padding(16.dp)
+            ) {
 
-            Text(
-                "Savings Goals",
-                style = MaterialTheme.typography.headlineMedium
-            )
+                Text(
+                    "Savings Goals",
+                    style = MaterialTheme.typography.headlineMedium
+                )
 
-            Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
-            GoalCard("New Laptop", 0.66f) {
-                editingGoal = "New Laptop"
-            }
-            GoalCard("Vacation Fund", 0.60f) {
-                editingGoal = "Vacation Fund"
-            }
-            GoalCard("Emergency Fund", 0.40f) {
-                editingGoal = "Emergency Fund"
+                GoalCard("New Laptop", 0.66f) {
+                    editingGoal = "New Laptop"
+                }
+                GoalCard("Vacation Fund", 0.60f) {
+                    editingGoal = "Vacation Fund"
+                }
+                GoalCard("Emergency Fund", 0.40f) {
+                    editingGoal = "Emergency Fund"
+                }
             }
         }
     }
