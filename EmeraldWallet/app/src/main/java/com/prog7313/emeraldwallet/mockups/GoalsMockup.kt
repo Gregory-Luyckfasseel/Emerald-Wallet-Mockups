@@ -7,7 +7,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -18,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -27,15 +32,35 @@ import com.prog7313.emeraldwallet.ui.theme.Emerald
 @Composable
 fun GoalsMockup() {
     var editingGoal by remember { mutableStateOf<String?>(null) }
+    var isAddingNewGoal by remember { mutableStateOf(false) }
 
     if (editingGoal != null) {
         EditGoalMockup(
             goalName = editingGoal!!,
             onBack = { editingGoal = null }
         )
+    } else if (isAddingNewGoal) {
+        // Reuse EditGoalMockup as a "New Goal" screen for now
+        EditGoalMockup(
+            goalName = "",
+            onBack = { isAddingNewGoal = false }
+        )
     } else {
         Scaffold(
-            topBar = { TopNavBar("Savings Goals") }
+            topBar = {
+                TopNavBar(
+                    title = "Savings Goals",
+                    actions = {
+                        IconButton(onClick = { isAddingNewGoal = true }) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = "Add Goal",
+                                tint = Color.White
+                            )
+                        }
+                    }
+                )
+            }
         ) { innerPadding ->
             Column(
                 modifier = Modifier

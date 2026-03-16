@@ -1,5 +1,6 @@
 package com.prog7313.emeraldwallet.mockups
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -16,7 +17,7 @@ import com.prog7313.emeraldwallet.ui.theme.Emerald
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopNavBar(title: String) {
+fun TopNavBar(title: String, actions: @Composable RowScope.() -> Unit = {}) {
     CenterAlignedTopAppBar(
         title = {
             Text(
@@ -35,6 +36,7 @@ fun TopNavBar(title: String) {
                 )
             }
         },
+        actions = actions,
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
             containerColor = Emerald
         )
